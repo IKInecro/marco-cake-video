@@ -17,21 +17,14 @@ The payload is ~100 MB, so it lives across four branches:
 ```bash
 git clone https://github.com/IKInecro/marco-cake-video.git
 cd marco-cake-video
-
 git fetch origin assets memory reference
 
-git archive FETCH_HEAD --prefix=public/ | tar -x   # actually: see below
+git archive origin/assets    --prefix=public/ | tar -x                          # real captures
+git archive origin/memory    --prefix=memory/ | tar -x --strip-components=1 -C memory   # AI memory
+git archive origin/reference --prefix=reference/ | tar -x                       # source site + skills
 ```
 
-Because four branches are fetched, do it explicitly:
-
-```bash
-git archive origin/assets    --prefix=public/ | tar -x            # real captures (18 MB)
-git archive origin/memory    | tar -x -C ./memory --strip-components=1   # AI memory (1 MB)
-git archive origin/reference --prefix=reference/ | tar -x         # source site + skills (58 MB)
-```
-
-(`git archive` is part of Git; no submodules, no extra tools.)
+(`git archive` ships with Git — no submodules, no extra tools.)
 
 Then install the skills (see `docs/SKILLS.md`):
 
