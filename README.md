@@ -27,7 +27,7 @@ Because four branches are fetched, do it explicitly:
 
 ```bash
 git archive origin/assets    --prefix=public/ | tar -x            # real captures (18 MB)
-git archive origin/memory    --prefix=memory/ | tar -x            # AI memory (1 MB)
+git archive origin/memory    | tar -x -C ./memory --strip-components=1   # AI memory (1 MB)
 git archive origin/reference --prefix=reference/ | tar -x         # source site + skills (58 MB)
 ```
 
