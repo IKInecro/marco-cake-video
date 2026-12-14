@@ -20,7 +20,7 @@ cd marco-cake-video
 git fetch origin assets memory reference
 
 git archive origin/assets    --prefix=public/ | tar -x                          # real captures
-git archive origin/memory    --prefix=memory/ | tar -x --strip-components=1 -C memory   # AI memory
+mkdir -p memory && git archive origin/memory | tar -x -C memory --strip-components=1   # AI memory
 git archive origin/reference --prefix=reference/ | tar -x                       # source site + skills
 ```
 
