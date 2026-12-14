@@ -18,22 +18,29 @@ The payload is ~100 MB, so it lives across four branches:
 git clone https://github.com/IKInecro/marco-cake-video.git
 cd marco-cake-video
 
-# 1) real assets into the project
-git fetch origin assets
-git archive FETCH_HEAD --prefix=public/ | tar -x   # → ./public (project root)
+git fetch origin assets memory reference
 
-# 2) AI memory
-mkdir -p memory
-git fetch origin memory
-git archive FETCH_HEAD | tar -x -C memory          # → ./memory/NEXT.md etc.
+git archive FETCH_HEAD --prefix=public/ | tar -x   # actually: see below
+```
 
-# 3) reference (source site + skills)
-mkdir -p reference
-git fetch origin reference
-git archive FETCH_HEAD | tar -x -C reference
+Because four branches are fetched, do it explicitly:
+
+```bash
+git archive origin/assets    --prefix=public/ | tar -x            # real captures (18 MB)
+git archive origin/memory    --prefix=memory/ | tar -x            # AI memory (1 MB)
+git archive origin/reference --prefix=reference/ | tar -x         # source site + skills (58 MB)
 ```
 
 (`git archive` is part of Git; no submodules, no extra tools.)
+
+Then install the skills (see `docs/SKILLS.md`):
+
+```bash
+cp -r reference/skills/video-shotcraft reference/skills/awesome-skills ~/.agents/skills/
+cp -r .opencode/skills/marco-video ~/.agents/skills/
+git clone --depth 1 https://github.com/remotion-dev/skills.git /tmp/rs
+cp -r /tmp/rs/skills/* ~/.agents/skills/
+```
 
 ## Render
 
