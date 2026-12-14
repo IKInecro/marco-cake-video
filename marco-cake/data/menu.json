@@ -1,0 +1,9 @@
+[
+  {"id":"brw-matcha","nama":"Brownies Matcha","harga":15000,"desc":"Cup up to 300ml — 1 cup","foto":"asset/brownies/brownies_matcha.webp","fotos":["asset/brownies/brownies_matcha.webp"],"promo":"PROMO MATCHA up to 300ml","langsung":true},
+  {"id":"brw300","nama":"Brownies 250ml","harga":15000,"desc":"Cup 250ml — 1 cup","foto":"asset/brownies/brownies-new1.webp","fotos":["asset/brownies/brownies-new1.webp"]},
+  {"id":"brw500","nama":"Brownies 500ml","harga":30000,"desc":"Cup 500ml — 1 cup","foto":"asset/brownies/brownies-new2.webp","fotos":["asset/brownies/brownies-new2.webp"]},
+  {"id":"bolu7x22","nama":"Bolu 7×22 cm","harga":45000,"desc":"Loyang 7×22 cm","foto":"asset/bolu/bolu-new1.webp","fotos":["asset/bolu/bolu-new1.webp"]},
+  {"id":"bolu-caramel","nama":"Bolu Caramel","harga":65000,"desc":"Bolu Caramel – 7×22 cm","foto":"asset/bolu/bolu-caramel.webp","fotos":["asset/bolu/bolu-caramel.webp"]},
+  {"id":"bread-soft","nama":"Soft Pull‑Apart Bread 9 Slice","harga":45000,"desc":"Soft Pull‑Apart Bread – 9 slice","foto":"asset/bread/soft pull-apart berad 9slice.webp","fotos":["asset/bread/soft pull-apart berad 9slice.webp"]},
+  {"id":"bread-soft-16","nama":"Soft Pull‑Apart Bread 16 Slice","harga":60000,"desc":"Soft Pull‑Apart Bread – 16 slice","foto":"asset/bread/soft pull-apart bread 16slice.webp","fotos":["asset/bread/soft pull-apart bread 16slice.webp"]}
+]

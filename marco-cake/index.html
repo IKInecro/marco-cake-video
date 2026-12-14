@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARCO CAKE — Order</title>
+  <meta name="description" content="MARCO CAKE order via QR, tunggu di Lobby MNC University">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=matcha3">
+</head>
+<body class="bg-[#FAFAFA] text-gray-900 antialiased pb-20">
+  <div id="loader" class="fixed inset-0 z-[100] bg-[#FAFAFA] flex items-center justify-center">
+    <div id="ghost">
+      <div id="red">
+        <div id="pupil"></div>
+        <div id="pupil1"></div>
+        <div id="eye"></div>
+        <div id="eye1"></div>
+        <div id="top0"></div>
+        <div id="top1"></div>
+        <div id="top2"></div>
+        <div id="top3"></div>
+        <div id="top4"></div>
+        <div id="st0"></div>
+        <div id="st1"></div>
+        <div id="st2"></div>
+        <div id="st3"></div>
+        <div id="st4"></div>
+        <div id="st5"></div>
+        <div id="an1"></div>
+        <div id="an2"></div>
+        <div id="an3"></div>
+        <div id="an4"></div>
+        <div id="an5"></div>
+        <div id="an6"></div>
+        <div id="an7"></div>
+        <div id="an8"></div>
+        <div id="an9"></div>
+        <div id="an10"></div>
+        <div id="an11"></div>
+        <div id="an12"></div>
+        <div id="an13"></div>
+        <div id="an14"></div>
+        <div id="an15"></div>
+        <div id="an16"></div>
+        <div id="an17"></div>
+        <div id="an18"></div>
+        <div id="mouthstart"></div>
+        <div id="mouth1"></div>
+        <div id="mouth2"></div>
+        <div id="mouth3"></div>
+        <div id="mouth4"></div>
+        <div id="mouth5"></div>
+        <div id="mouthend"></div>
+      </div>
+      <div id="shadow"></div>
+    </div>
+  </div>
+
+  <div id="brutalStickyNav" class="fixed top-0 left-0 right-0 z-50 bg-transparent px-4 md:px-8 py-4 md:py-5 flex justify-between items-center pointer-events-none gap-4">
+    <span class="bg-gray-950 text-white px-4 md:px-5 py-2.5 md:py-3 font-mono text-sm md:text-base font-bold tracking-wider pointer-events-auto leading-none">
+      MARCO CAKE <span class="hidden sm:inline opacity-60">// ORDER</span>
+      <span class="block sm:hidden text-[10px] tracking-[0.2em] opacity-70">MNC UNIVERSITY</span>
+    </span>
+    <div class="flex items-center gap-2 md:gap-3 pointer-events-auto">
+      <span class="hidden md:inline-flex bg-neo-yellow font-mono text-xs font-bold px-3 py-2 border-[3px] border-gray-950 shadow-[3px_3px_0px_#111]">LOBBY MNC UNIVERSITY</span>
+      <button type="button" id="brutalHamburger" aria-label="Toggle navigation" aria-expanded="false" class="neo-btn bg-white w-11 h-11 md:w-12 md:h-12 flex flex-col items-center justify-center gap-1.5 hover:bg-neo-yellow relative overflow-hidden shrink-0">
+        <span class="hamburger-line w-6 h-0.5 bg-gray-950 transition-all duration-200"></span>
+        <span class="hamburger-line w-6 h-0.5 bg-gray-950 transition-all duration-200"></span>
+        <span class="hamburger-line w-6 h-0.5 bg-gray-950 transition-all duration-200"></span>
+      </button>
+    </div>
+  </div>
+  <div id="brutalNavMenu" class="hidden fixed top-[72px] md:top-[84px] right-4 md:right-8 w-72 bg-white border-[3px] border-gray-950 shadow-[8px_8px_0px_#111] z-50 p-4">
+    <nav class="flex flex-col gap-2 font-mono text-sm font-bold">
+      <a href="#home" class="neo-btn bg-white px-4 py-2.5 hover:bg-neo-yellow text-center">HOME</a>
+      <a href="#menu" class="neo-btn bg-white px-4 py-2.5 hover:bg-neo-pink hover:text-white text-center">MENU</a>
+      <button onclick="openRequest()" class="neo-btn bg-neo-yellow px-4 py-2.5 hover:bg-yellow-300 text-center">REQUEST</button>
+      <button onclick="openContact()" class="neo-btn bg-white px-4 py-2.5 hover:bg-neo-blue hover:text-white text-center">KONTAK</button>
+      <button onclick="openDrawer()" class="neo-btn bg-gray-950 text-white px-4 py-2.5 text-center">KERANJANG</button>
+      <button id="bgmToggle" onclick="toggleBgm()" class="neo-btn bg-neo-green text-white px-4 py-2.5 text-center">BGM ON</button>
+    </nav>
+    <p class="font-mono text-[11px] text-gray-500 text-center mt-3">Tunggu di Lobby MNC University</p>
+  </div>
+
+  <section id="home" class="min-h-[105dvh] md:min-h-screen flex items-center px-4 md:px-8 pt-20 pb-8 md:pb-12 relative overflow-hidden">
+    <div id="heroGrid" class="absolute inset-0 opacity-[0.03] pointer-events-none will-change-transform" style="background-image: linear-gradient(#111 1px, transparent 1px), linear-gradient(90deg, #111 1px, transparent 1px); background-size: 20px 20px;"></div>
+    <img id="heroShape1" src="asset/cake-floating.webp" alt="" class="parallax-shape floating-cake absolute w-20 h-20 md:w-28 md:h-28 object-contain hidden md:block will-change-transform" style="top:22%; left:6%; filter: drop-shadow(5px 5px 0 #111);" loading="lazy">
+    <img id="heroShape2" src="asset/love-floating.webp" alt="" class="parallax-shape floating-love absolute w-14 h-14 md:w-20 md:h-20 object-contain will-change-transform" style="top:18%; right:8%; filter:drop-shadow(4px 4px 0 rgba(17,17,17,0.15));" loading="lazy">
+    <img id="heroShape3" src="asset/cake-floating.webp" alt="" class="parallax-shape floating-cake absolute w-16 h-16 object-contain md:hidden will-change-transform" style="bottom:18%; left:8%; filter: drop-shadow(4px 4px 0 #111);" loading="lazy">
+    <div class="max-w-6xl mx-auto relative w-full">
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+        <div class="md:col-span-12 order-1 md:text-center">
+          <h1 id="heroHeadline" class="font-oswald text-[20vw] sm:text-[18vw] md:text-[11rem] lg:text-[13.5rem] font-bold uppercase leading-[0.78] md:leading-[0.8] tracking-tighter brutal-headline will-change-transform md:mx-auto">
+            <span class="relative inline-block">
+              <span class="glitch-outline absolute inset-0 translate-x-[5px] md:translate-x-[8px] translate-y-[5px] md:translate-y-[8px] text-transparent select-none pointer-events-none" style="-webkit-text-stroke: 2.5px #111; paint-order: stroke fill;" aria-hidden="true">MARCO CAKE</span>
+              <span class="glitch-text relative" data-text="MARCO CAKE">MARC<span class="relative inline-block">O<img src="topi.webp" alt="" class="topi-hat" width="108" height="108" loading="eager"></span> <span class="cake-word">CAKE</span></span>
+            </span>
+            <span class="block h-[6px] md:h-[10px] w-24 md:w-32 bg-gray-950 mt-3 md:mt-5 headline-underline md:mx-auto"></span>
+          </h1>
+          <p class="font-mono text-[15px] text-gray-800 mt-4 max-w-xl leading-relaxed md:hidden">
+            Pre-Order hari ini, booth on <span class="font-bold">LOBBY MNC UNIVERSITY</span>
+          </p>
+        </div>
+        <div class="hidden md:flex md:col-span-12 order-2 mt-8 justify-center gap-10 items-center">
+          <div class="flex items-center gap-4">
+            <div class="text-left">
+              <p class="font-mono text-2xl font-bold leading-none">Halaman web<br>untuk memesan</p>
+              <p class="font-mono text-sm text-gray-600 mt-2">scan untuk buka web</p>
+            </div>
+            <div class="qr-card neo-card p-4 w-96 h-96 bg-white flex flex-col">
+              <div class="bg-white border-[3px] border-gray-950 p-2 flex-1 flex">
+                <img src="asset/qr-web.png" alt="QR Web MARCO CAKE" class="w-full h-full object-contain" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="qr-card neo-card p-4 w-96 h-96 bg-white flex flex-col">
+              <div class="bg-white border-[3px] border-gray-950 p-2 flex-1 flex">
+                <img src="asset/qris.webp" alt="QRIS MARCO CAKE" class="w-full h-full object-contain" loading="lazy">
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-mono text-2xl font-bold leading-none">QRIS<br>pembayaran</p>
+              <p class="font-mono text-sm text-gray-600 mt-2">scan untuk bayar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#menu" class="md:hidden absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5" aria-label="Scroll ke menu">
+      <span class="font-mono text-[10px] font-bold tracking-widest text-gray-500">SCROLL</span>
+      <span class="w-9 h-9 bg-white border-[3px] border-gray-950 flex items-center justify-center shadow-[3px_3px_0px_#111] animate-scroll-bounce">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 5 4-5"/></svg>
+      </span>
+    </a>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section id="menu" class="bg-white px-4 md:px-8 py-10 md:py-14 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8">
+        <div class="inline-flex items-center gap-2 bg-gray-950 text-white px-3 py-1.5 border-[3px] border-gray-950 shadow-[4px_4px_0px_#111]">
+          <span class="font-mono text-xs font-bold tracking-[0.2em]">MENU</span>
+          <span class="w-1.5 h-1.5 bg-neo-yellow border border-white"></span>
+          <span class="font-mono text-xs font-bold">3 PILIHAN</span>
+        </div>
+        <h2 class="font-oswald text-4xl md:text-5xl font-bold uppercase mt-3 tracking-tighter leading-none">Pilih Kue<span class="text-neo-pink">.</span></h2>
+        <div class="h-[5px] w-20 bg-gray-950 mt-2"></div>
+        <p class="font-mono text-xs text-gray-600 mt-3">Tap <span class="bg-neo-yellow px-1.5 py-0.5 border-[2px] border-gray-950 font-bold shadow-[2px_2px_0px_#111]">MAU INI!!</span> → pilih rasa & topping</p>
+      </div>
+      <div id="menuGrid" class="menu-grid">
+        <div class="neo-card p-6 font-mono text-sm">Memuat menu</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <footer class="px-4 md:px-8 py-8 bg-white">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-3 font-mono text-xs text-gray-500 items-start md:items-center">
+      <span>2026 MARCO CAKE — Lobby MNC University</span>
+      <div class="flex gap-2">
+        <button onclick="openRequest()" class="neo-btn bg-neo-yellow font-mono text-xs font-bold px-4 py-2">REQUEST</button>
+        <button onclick="openContact()" class="neo-btn bg-white font-mono text-xs font-bold px-4 py-2">KONTAK</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="requestModal" class="modal hidden fixed inset-0 bg-black/50 z-[60] items-center justify-center p-4">
+    <div class="modal-box neo-card bg-white w-full max-w-lg max-h-[90vh] overflow-auto p-0">
+      <div class="flex justify-between items-center p-4 border-b-[3px] border-gray-950 bg-white sticky top-0">
+        <h3 class="font-oswald font-bold text-xl uppercase">Request & Feedback</h3>
+        <button onclick="closeRequest()" class="neo-btn w-9 h-9 bg-white">X</button>
+      </div>
+      <div class="p-5">
+        <p class="font-mono text-xs md:text-sm text-gray-700 mb-4">Mau menu apa next? Atau kasih feedback rasa — masuk tab REQUEST buat pengembangan menu ke depan.</p>
+        <form id="requestForm" class="space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label for="reqNama" class="font-mono text-xs font-bold">NAMA *</label>
+              <input id="reqNama" name="nama" required placeholder="Nama" class="w-full border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm focus:outline-none focus:bg-yellow-50">
+            </div>
+            <div>
+              <label for="reqWa" class="font-mono text-xs font-bold">WA *</label>
+              <input id="reqWa" name="wa" required type="tel" placeholder="0812xxxx" class="w-full border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm focus:outline-none focus:bg-yellow-50">
+            </div>
+          </div>
+          <div>
+            <label for="reqText" class="font-mono text-xs font-bold">REQUEST / FEEDBACK *</label>
+            <textarea id="reqText" name="request" required rows="3" placeholder="Contoh: Next bikin bolu pandan keju lebih banyak, atau feedback rasa kemarin kurang manis" class="w-full border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm focus:outline-none focus:bg-yellow-50 resize-none"></textarea>
+            <p class="font-mono text-[11px] text-gray-500 mt-1">Masuk tab REQUEST — jadi bahan menu next & feedback</p>
+          </div>
+          <div id="turnstileRequest" class="flex justify-center"></div>
+          <p id="turnstileNoteRequest" class="hidden font-mono text-[11px] text-gray-500 text-center"></p>
+          <button id="requestSubmit" type="submit" class="neo-btn bg-neo-yellow font-mono text-sm font-bold px-6 py-3 w-full">KIRIM REQUEST & FEEDBACK</button>
+          <p id="requestStatus" class="font-mono text-xs hidden"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="contactModal" class="modal hidden fixed inset-0 bg-black/50 z-[60] items-center justify-center p-4">
+    <div class="modal-box neo-card bg-white w-full max-w-2xl max-h-[90vh] overflow-auto p-0">
+      <div class="flex justify-between items-center p-4 border-b-[3px] border-gray-950 bg-white sticky top-0">
+        <h3 class="font-oswald font-bold text-xl uppercase">Saluran MARCO CAKE</h3>
+        <button onclick="closeContact()" class="neo-btn w-9 h-9 bg-white">X</button>
+      </div>
+      <div class="grid sm:grid-cols-5 gap-0">
+        <div class="sm:col-span-2 bg-gray-100 border-b sm:border-b-0 sm:border-r-[3px] border-gray-950 p-5 flex flex-col items-center text-center">
+          <div class="w-28 h-28 bg-white border-[3px] border-gray-950 overflow-hidden shadow-[4px_4px_0px_#111]">
+            <img src="asset/saluran.webp" alt="MARCO CAKE saluran" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <p class="font-mono font-bold text-sm mt-3">MARCO CAKE</p>
+          <p class="font-mono text-xs text-gray-600">Saluran Resmi</p>
+          <span class="mt-2 bg-neo-green text-white font-mono text-[11px] font-bold px-2 py-1 border-2 border-gray-950">TERVERIFIKASI</span>
+          <div class="mt-4 w-full bg-neo-yellow border-[3px] border-gray-950 p-3 shadow-[3px_3px_0px_#111]">
+            <p class="font-mono font-bold text-xs">LOKASI AMBIL</p>
+            <p class="font-oswald font-bold text-sm uppercase">Lobby MNC University</p>
+          </div>
+        </div>
+        <div class="sm:col-span-3 p-5">
+          <p class="font-mono text-xs font-bold tracking-widest mb-2">SALURAN WHATSAPP</p>
+          <p class="font-mono text-sm leading-relaxed">
+            Join saluran resmi <span class="bg-neo-green text-white px-1 border border-gray-950">MARCO CAKE</span> untuk info menu harian, slot pre-order, dan pengumuman ready di lobby.
+          </p>
+          <a href="https://whatsapp.com/channel/0029Vb8vRNnLtOjIayyRcb1F" target="_blank" rel="noopener" class="neo-btn bg-neo-green text-white font-mono text-sm font-bold w-full text-center py-3 mt-5 block">BUKA SALURAN WHATSAPP</a>
+          <p class="font-mono text-[11px] text-gray-500 text-center mt-2">tap tombol untuk buka saluran</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="variantModal" class="modal hidden fixed inset-0 bg-black/50 z-[60] items-center justify-center p-4">
+    <div id="variantBox" class="modal-box bg-white w-full max-w-md max-h-[90vh] overflow-hidden flex flex-col" style="border:3px solid #111; border-radius:24px; box-shadow:8px 8px 0 #111;">
+      <div class="flex justify-between items-center p-4 bg-white border-b-[3px] border-gray-950 sticky top-0">
+        <div>
+          <h3 id="variantTitle" class="font-oswald font-bold text-xl uppercase leading-none">PILIH RASA</h3>
+          <p id="variantProduct" class="font-mono text-xs text-gray-500 mt-1"></p>
+        </div>
+        <button onclick="closeVariant()" class="neo-btn w-10 h-10 bg-white rounded-full flex items-center justify-center" style="border-radius:9999px;">✕</button>
+      </div>
+      <div class="p-5 space-y-5 overflow-auto">
+        <div id="variantError" class="variant-error" role="alert" aria-live="polite"></div>
+        <div id="variantRasaWrap">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="bg-gray-950 text-white font-mono text-[11px] font-bold px-2 py-1 rounded-full">1</span>
+            <p class="font-mono text-xs font-bold">RASA *</p>
+            <span class="ml-auto font-mono text-[11px] text-gray-400">tap satu</span>
+          </div>
+          <div id="variantRasa" class="grid grid-cols-3 gap-2"></div>
+        </div>
+        <div id="variantToppingWrap" class="">
+          <div class="flex items-center gap-2 mb-2">
+            <span id="variantToppingStep" class="bg-gray-950 text-white font-mono text-[11px] font-bold px-2 py-1 rounded-full">2</span>
+            <p id="variantToppingLabel" class="font-mono text-xs font-bold">TOPPING <span class="font-normal opacity-60">(boleh mix)</span></p>
+            <span id="variantToppingHint" class="ml-auto font-mono text-[11px] text-gray-400">tap beberapa</span>
+          </div>
+          <div id="variantTopping" class="grid grid-cols-2 gap-2"></div>
+        </div>
+        <div id="variantPreview" class="hidden bg-neo-yellow/20 border-[3px] border-gray-950 p-3" style="border-radius:16px;">
+          <p class="font-mono text-[11px] font-bold">PILIHAN KAMU</p>
+          <p id="variantPreviewText" class="font-mono text-xs mt-1 font-bold"></p>
+        </div>
+      </div>
+      <div class="p-4 bg-white border-t-[3px] border-gray-950">
+        <button id="variantConfirm" onclick="confirmVariant()" class="neo-btn bg-neo-yellow font-mono font-bold text-sm w-full py-3" style="border-radius:9999px;">MAU INI!!</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartBar" class="hidden fixed bottom-0 left-0 right-0 bg-white border-t-[3px] border-gray-950 px-4 md:px-8 py-3 md:py-4 flex items-center justify-between z-40 shadow-[0_-6px_0px_#111]">
+    <div class="font-mono">
+      <p id="cartCount" class="font-bold text-sm">0 item</p>
+      <p id="cartTotal" class="text-xs">Rp 0</p>
+    </div>
+    <button onclick="openDrawer()" class="neo-btn bg-gray-950 text-white font-mono text-sm font-bold px-6 py-3">LIHAT KERANJANG</button>
+  </div>
+
+  <div id="drawerOverlay" class="hidden fixed inset-0 bg-black/40 z-40" onclick="closeDrawer()"></div>
+  <div id="cartDrawer" class="closed fixed top-0 right-0 h-full w-[92%] max-w-sm bg-[#FAFAFA] border-l-[3px] border-gray-950 z-50 flex flex-col">
+    <div class="p-4 border-b-[3px] border-gray-950 flex justify-between items-center bg-white">
+      <h3 class="font-mono font-bold text-sm">KERANJANG</h3>
+      <button onclick="closeDrawer()" class="neo-btn w-9 h-9 flex items-center justify-center bg-white">X</button>
+    </div>
+    <div id="drawerList" class="flex-1 overflow-auto p-4"></div>
+    <div class="p-4 border-t-[3px] border-gray-950 bg-white">
+      <div class="bg-neo-yellow/20 border-2 border-gray-950 px-3 py-2 mb-3 font-mono text-xs">
+        <span class="font-bold">Ambil:</span> Tunggu di Lobby MNC University
+      </div>
+      <div class="flex justify-between font-mono font-bold text-sm mb-3">
+        <span>TOTAL</span><span id="drawerTotal">Rp 0</span>
+      </div>
+      <button onclick="openCheckout()" class="neo-btn bg-neo-yellow font-mono font-bold text-sm w-full py-3">PESAN SEKARANG</button>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="modal hidden fixed inset-0 bg-black/50 z-[60] items-center justify-center p-4">
+    <div class="modal-box neo-card bg-white w-full max-w-md p-5 max-h-[90vh] overflow-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-oswald font-bold text-xl uppercase">Data Pesanan</h3>
+        <button onclick="closeCheckout()" class="neo-btn w-9 h-9 bg-white">X</button>
+      </div>
+      <form id="checkoutForm" class="space-y-4">
+        <div>
+          <label for="inputNama" class="font-mono text-xs font-bold">NAMA *</label>
+          <input id="inputNama" name="nama" required placeholder="Nama" class="w-full border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm focus:outline-none focus:bg-yellow-50">
+        </div>
+        <div>
+          <label for="inputWa" class="font-mono text-xs font-bold">WA *</label>
+          <input id="inputWa" name="wa" required type="tel" placeholder="0812xxxx" class="w-full border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm focus:outline-none focus:bg-yellow-50">
+        </div>
+        <div>
+          <label for="inputCatatan" class="font-mono text-xs font-bold">CATATAN</label>
+          <input id="inputCatatan" name="catatan" placeholder="Catatan umum" class="w-full border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm focus:outline-none focus:bg-yellow-50">
+        </div>
+        <div>
+          <p class="font-mono text-xs font-bold">PENGAMBILAN</p>
+          <div class="bg-neo-yellow border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm font-bold shadow-[3px_3px_0px_#111]">Tunggu di Lobby MNC University — <span class="font-normal">Info di Saluran</span></div>
+          <input type="hidden" name="metode" value="Tunggu di Lobby MNC University">
+        </div>
+        <div>
+          <label for="inputKategori" class="font-mono text-xs font-bold">Anda Membeli Sebagai? *</label>
+          <select id="inputKategori" name="kategori" required class="w-full border-[3px] border-gray-950 px-3 py-2.5 font-mono text-sm bg-white focus:outline-none focus:bg-yellow-50">
+            <option value="" disabled selected>Pilih kategori</option>
+            <option>Mahasiswa — Manajemen</option>
+            <option>Mahasiswa — Akuntansi</option>
+            <option>Mahasiswa — Pendidikan Bahasa Inggris</option>
+            <option>Mahasiswa — Pendidikan Matematika</option>
+            <option>Mahasiswa — Sains Komunikasi</option>
+            <option>Mahasiswa — Desain Komunikasi Visual (DKV)</option>
+            <option>Mahasiswa — Sistem Informasi</option>
+            <option>Mahasiswa — Ilmu Komputer</option>
+            <option>Dosen</option>
+            <option>Staff</option>
+            <option>Umum</option>
+          </select>
+        </div>
+        <div id="turnstileCheckout" class="flex justify-center"></div>
+        <p id="turnstileNoteCheckout" class="hidden font-mono text-[11px] text-gray-500 text-center"></p>
+        <button id="checkoutSubmit" type="submit" class="neo-btn bg-gray-950 text-white font-mono font-bold text-sm w-full py-3">KIRIM PESANAN</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden fixed inset-0 bg-black/50 z-[60] items-center justify-center p-4">
+    <div class="modal-box neo-card bg-white w-full max-w-md p-0 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-neo-orange p-4 text-center border-b-[3px] border-gray-950">
+        <p class="font-mono text-xs font-bold tracking-[0.2em] text-white">CEK LAGI PESANAN</p>
+        <h3 class="font-oswald font-bold text-xl uppercase mt-1 text-white">Yakin sudah benar?</h3>
+      </div>
+      <div class="p-4 space-y-3 overflow-auto">
+        <div class="bg-white border-[3px] border-gray-950 p-3">
+          <p class="font-mono text-[11px] font-bold">PESANAN</p>
+          <div id="confirmItems" class="font-mono text-xs mt-1 space-y-1"></div>
+          <div class="flex justify-between font-mono font-bold text-sm mt-2 pt-2 border-t-2 border-gray-950">
+            <span>TOTAL</span><span id="confirmTotal"></span>
+          </div>
+        </div>
+        <div class="bg-gray-950 text-white p-3 border-[3px] border-gray-950">
+          <p class="font-mono text-[11px] opacity-70">PEMBELI</p>
+          <p id="confirmNama" class="font-mono font-bold text-sm"></p>
+          <p id="confirmKategori" class="font-mono text-xs opacity-80"></p>
+          <p id="confirmWa" class="font-mono text-xs mt-1 opacity-70"></p>
+        </div>
+        <div id="confirmCatatanWrap" class="hidden bg-neo-yellow border-[3px] border-gray-950 p-3">
+          <p class="font-mono text-[11px] font-bold">CATATAN</p>
+          <p id="confirmCatatan" class="font-mono text-xs mt-1"></p>
+        </div>
+        <div class="bg-white border-[3px] border-gray-950 p-3 flex items-center justify-between">
+          <div>
+            <p class="font-mono text-[11px] font-bold">AMBIL DI</p>
+            <p class="font-oswald font-bold text-sm uppercase">Lobby MNC University</p>
+          </div>
+          <span class="bg-neo-orange text-white font-mono text-[11px] font-bold px-2 py-1 border-2 border-gray-950">CEK DULU</span>
+        </div>
+      </div>
+      <div class="p-4 pt-0 flex gap-3 bg-white border-t-[3px] border-gray-950">
+        <button onclick="closeConfirm()" class="neo-btn bg-white font-mono font-bold text-sm flex-1 py-3">UBAH LAGI</button>
+        <button onclick="confirmSend()" class="neo-btn bg-neo-orange text-white font-mono font-bold text-sm flex-1 py-3">YAKIN KIRIM</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="successModal" class="modal hidden fixed inset-0 bg-black/50 z-[60] items-center justify-center p-4">
+    <div id="successBox" class="modal-box neo-card bg-white w-full max-w-md p-0 overflow-hidden">
+      <div id="orderLoader" class="p-8 flex flex-col items-center justify-center bg-[#FAFAFA]">
+        <div id="pacmanContainer" class="scale-[0.6] md:scale-75">
+          <div class="circle"></div>
+          <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="dots2"><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div></div>
+        </div>
+        <p class="font-mono text-xs font-bold tracking-[0.2em] mt-2">MENGIRIM PESANAN</p>
+        <p class="font-mono text-[11px] text-gray-500">tunggu sebentar</p>
+      </div>
+      <div id="orderDetail" class="hidden">
+        <div class="bg-neo-green p-4 text-center border-b-[3px] border-gray-950">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-white">✓ PESANAN TERKIRIM</p>
+          <h3 class="font-oswald font-bold text-xl uppercase mt-1">Terima kasih!</h3>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="bg-gray-950 text-white p-3 border-[3px] border-gray-950">
+            <p class="font-mono text-[11px] opacity-70">PEMBELI</p>
+            <p id="detailNama" class="font-mono font-bold text-sm"></p>
+            <p id="detailKategori" class="font-mono text-xs opacity-80"></p>
+            <p id="detailWa" class="font-mono text-xs mt-1 opacity-70"></p>
+          </div>
+          <div class="bg-neo-yellow border-[3px] border-gray-950 p-3">
+            <p class="font-mono text-[11px] font-bold">PESANAN</p>
+            <div id="detailItems" class="font-mono text-xs mt-1 space-y-1"></div>
+            <div class="flex justify-between font-mono font-bold text-sm mt-2 pt-2 border-t-2 border-gray-950">
+              <span>TOTAL</span><span id="detailTotal"></span>
+            </div>
+          </div>
+          <div id="detailCatatanWrap" class="hidden bg-white border-[3px] border-gray-950 p-3">
+            <p class="font-mono text-[11px] font-bold">CATATAN</p>
+            <p id="detailCatatan" class="font-mono text-xs mt-1"></p>
+          </div>
+          <div class="bg-white border-[3px] border-gray-950 p-3 flex items-center justify-between">
+            <div>
+              <p class="font-mono text-[11px] font-bold">AMBIL DI</p>
+              <p class="font-oswald font-bold text-sm uppercase">Lobby MNC University</p>
+              <p class="font-mono text-[11px] text-gray-500">cek saluran untuk jadwal</p>
+            </div>
+            <span class="bg-neo-green text-white font-mono text-[11px] font-bold px-2 py-1 border-2 border-gray-950">BOOTH ON</span>
+          </div>
+        </div>
+        <div class="p-4 pt-0">
+          <button onclick="closeSuccess()" class="neo-btn bg-gray-950 text-white font-mono font-bold text-sm w-full py-3">TUTUP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" src="asset/bgm.mp3" loop preload="none"></audio>
+  <script src="js/app.js?v=api6"></script>
+  <script>
+
+    if (typeof window.openContact !== 'function') {
+      window.openContact = function() {
+        var m = document.getElementById('contactModal');
+        var ham = document.getElementById('brutalHamburger');
+        var nav = document.getElementById('brutalNavMenu');
+        if (ham) ham.setAttribute('aria-expanded','false');
+        if (nav) nav.classList.add('hidden');
+        if (m) { m.classList.remove('hidden'); m.classList.add('visible'); }
+      };
+      window.closeContact = function() {
+        var m = document.getElementById('contactModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('visible'); }
+      };
+    }
+    if (typeof window.openRequest !== 'function') {
+      window.openRequest = function() {
+        var m = document.getElementById('requestModal');
+        var ham = document.getElementById('brutalHamburger');
+        var nav = document.getElementById('brutalNavMenu');
+        if (ham) ham.setAttribute('aria-expanded','false');
+        if (nav) nav.classList.add('hidden');
+        if (m) { m.classList.remove('hidden'); m.classList.add('visible'); }
+      };
+      window.closeRequest = function() {
+        var m = document.getElementById('requestModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('visible'); }
+      };
+    }
+    var cm = document.getElementById('contactModal');
+    if (cm && !cm.dataset.bound) {
+      cm.dataset.bound = '1';
+      cm.addEventListener('click', function(e){ if(e.target===cm) window.closeContact(); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape') window.closeContact(); });
+    }
+    var rm = document.getElementById('requestModal');
+    if (rm && !rm.dataset.bound) {
+      rm.dataset.bound = '1';
+      rm.addEventListener('click', function(e){ if(e.target===rm) window.closeRequest(); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape') window.closeRequest(); });
+    }
+    if (typeof window.openVariant !== 'function') {
+      window.openVariant = function(id){
+        var m = document.getElementById('variantModal');
+        var ham = document.getElementById('brutalHamburger');
+        var nav = document.getElementById('brutalNavMenu');
+        if (ham) ham.setAttribute('aria-expanded','false');
+        if (nav) nav.classList.add('hidden');
+        if (m) { m.classList.remove('hidden'); m.classList.add('visible'); }
+      };
+      window.closeVariant = function(){
+        var m = document.getElementById('variantModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('visible'); }
+      };
+    }
+    var vm = document.getElementById('variantModal');
+    if (vm && !vm.dataset.bound) {
+      vm.dataset.bound = '1';
+      vm.addEventListener('click', function(e){ if(e.target===vm) window.closeVariant(); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape') window.closeVariant(); });
+    }
+    if (typeof window.closeConfirm !== 'function') {
+      window.closeConfirm = function(){
+        var c = document.getElementById('confirmModal');
+        var ch = document.getElementById('checkoutModal');
+        if (c) { c.classList.add('hidden'); c.classList.remove('visible'); }
+        if (ch) { ch.classList.remove('hidden'); ch.classList.add('visible'); }
+      };
+      window.confirmSend = function(){ var c=document.getElementById('confirmModal'); if(c){c.classList.add('hidden');c.classList.remove('visible');} };
+    }
+    var cf = document.getElementById('confirmModal');
+    if (cf && !cf.dataset.bound) {
+      cf.dataset.bound = '1';
+      cf.addEventListener('click', function(e){ if(e.target===cf) window.closeConfirm(); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape') window.closeConfirm(); });
+    }
+  </script>
+</body>
+</html>
