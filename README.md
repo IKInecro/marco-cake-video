@@ -14,26 +14,52 @@ The payload is ~100 MB, so it lives across four branches:
 
 ## Clone everything
 
+Setup sekali, di folder kosong:
+
 ```bash
 git clone https://github.com/IKInecro/marco-cake-video.git
 cd marco-cake-video
 git fetch origin assets memory reference
 
-git archive origin/assets    --prefix=public/ | tar -x                          # real captures
-mkdir -p memory && git archive origin/memory | tar -x -C memory --strip-components=1   # AI memory
-git archive origin/reference --prefix=reference/ | tar -x                       # source site + skills
-```
+git archive origin/assets    --prefix=public/ | tar -x
+mkdir -p memory && git archive origin/memory | tar -x -C memory --strip-components=1
+git archive origin/reference --prefix=reference/ | tar -x
 
-(`git archive` ships with Git — no submodules, no extra tools.)
-
-Then install the skills (see `docs/SKILLS.md`):
-
-```bash
+# skill yang harus terpasang di ~/.agents/skills
 cp -r reference/skills/video-shotcraft reference/skills/awesome-skills ~/.agents/skills/
 cp -r .opencode/skills/marco-video ~/.agents/skills/
 git clone --depth 1 https://github.com/remotion-dev/skills.git /tmp/rs
 cp -r /tmp/rs/skills/* ~/.agents/skills/
+
+npm install
 ```
+
+Hasil akhir folder:
+
+```
+marco-cake-video/
+├─ src/ components/ docs/ tools/ scripts/ ...   ← kode project (branch main)
+├─ AGENTS.md        ← rules keras, dibaca OpenCode otomatis
+├─ .opencode/skills/marco-video/SKILL.md        ← skill project
+├─ public/          ← aset asli site (branch assets)
+├─ memory/          ← ingatan AI: NEXT.md, transkrip, compaction (branch memory)
+└─ reference/       ← website sumber + skill (branch reference)
+```
+
+(`git archive` ikut Git — tanpa submodule, tanpa tool tambahan.)
+
+## Prompt untuk OpenCode di laptop baru
+
+Ada di **`memory/CONTINUE_PROMPT.md`**. Cara pakai:
+
+```bash
+cat memory/CONTINUE_PROMPT.md | xclip -selection clipboard   # atau: cat lalu copy manual
+opencode
+# tempel isi prompt, Enter
+```
+
+Prompt itu nge-suruh agent: baca `AGENTS.md` → `memory/NEXT.md` →
+`docs/DESIGN.md` → `docs/SETUP.md`, rangkum status, baru lanjut.
 
 ## Render
 
